@@ -21,6 +21,13 @@ require 'header.php';
 
         <section id="workshops" class="container">
             <h2>Onze workshops</h2>
+            <div class="filters">
+                <button>Alle</button>
+                <button>Italiaans</button>
+                <button>Aziatisch</button>
+                <button>Bakken</button>
+                <button>Vegetarisch</button>
+            </div>
 
             <div class="cards">
 
@@ -32,33 +39,54 @@ require 'header.php';
             <p id="gekozen"></p>
 
             <form action="verwerk.php" method="post">
-
-                <label for="naam">Naam</label>
-                <input type="text" id="naam" name="naam" placeholder="Naam" required>
-
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="E-mailadres" required>
-
-                <label for="telefoon">Telefoon (optioneel)</label>
-                <input type="tel" id="telefoon" name="telefoon" placeholder="bijv. 0612345678">
-
-                <label for="workshop">Workshop</label>
-                <select name="workshop" id="workshop">
-                    <option value="">-- Kies een workshop --</option>
-                </select>
-
-                <label for="aantal">Aantal personen</label>
-                <input type="number" name="aantal" id="aantal" value="1" min="1" max="4" required>
-
-                <label for="opmerkingen">Opmerkingen</label>
-                <textarea name="opmerking" id="opmerkingen" placeholder="Allergieën of opmerkingen"></textarea>
-
-                <label>Ik ga akkoord met de voorwaarden
-                    <input type="checkbox" name="akkoord" id="akkoord" required>
-                </label>
-
+                <fieldset>
+                    <legend>Jouw gegevens</legend>
+                    <div class="veld">
+                        <label for="naam">Naam</label>
+                        <input type="text" id="naam" name="naam" placeholder="Naam" required>
+                    </div>
+                    <div class="rij">
+                        <div class="veld">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="E-mailadres" required>
+                        </div>
+                        <div class="veld">
+                            <label for="telefoon">Telefoon <span class="optioneel">(optioneel)</span></label>
+                            <input type="tel" id="telefoon" name="telefoon" placeholder="bijv. 0612345678" pattern="0[0-9]{9}">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Inschrijven Workshop</legend>
+                    <div class="veld">
+                        <label for="workshop">Workshop</label>
+                        <select name="workshop" id="workshop">
+                            <option value="">-- Kies een workshop --</option>
+                        </select>
+                    </div>
+                    <div class="veld">
+                        <label for="aantal">Aantal personen</label>
+                        <input type="number" name="aantal" id="aantal" value="1" min="1" max="4" required>
+                    </div>
+                    <div class="veld">
+                        <fieldset>
+                            <legend>Dieetwens</legend>
+                            <label class="keuze"><input type="radio" name="dieet" value="geen" checked> Geen</label>
+                            <label class="keuze"><input type="radio" name="dieet" value="vegetarisch"> Vegetarisch</label>
+                            <label class="keuze"><input type="radio" name="dieet" value="veganistisch"> Veganistisch</label>
+                        </fieldset>
+                    </div>
+                    <div class="veld">
+                        <label for="opmerkingen">Opmerkingen</label>
+                        <textarea name="opmerking" id="opmerkingen" placeholder="Allergieën of opmerkingen"></textarea>
+                    </div>
+                    <div class="veld">
+                        <label class="keuze">Ik ga akkoord met de voorwaarden
+                            <input type="checkbox" name="akkoord" id="akkoord" required>
+                        </label>
+                    </div>
+                </fieldset>
                 <input type="hidden" name="prijs" id="prijs" value="0">
-
                 <button type="submit">Verstuur</button>
             </form>
         </section>

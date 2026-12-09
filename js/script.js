@@ -92,3 +92,29 @@ async function laadWorkshops() {
 }
 
 laadWorkshops();
+
+//als de dropdown (select) veranderd dan moeten we iets doen met de prijs
+document.querySelector("#workshop").addEventListener("change", function (elem) {
+  console.log(elem.target.value);
+  let workshopIndex = elem.target.value;
+
+  let workshopObject = workshops[workshopIndex - 1];
+  let workshopPrice = workshopObject.prijs;
+
+  document.querySelector("#prijs").value = workshopPrice;
+});
+
+document.querySelectorAll(".filters button").forEach(function (knop) {
+  knop.addEventListener("click", function (event) {
+    const categorie = event.target.textContent;
+
+    if (categorie === "Alle") {
+      toonWorkshops(workshops);
+    } else {
+      const gefilterd = workshops.filter(function (workshop) {
+        return workshop.categorie === categorie;
+      });
+      toonWorkshops(gefilterd);
+    }
+  });
+});

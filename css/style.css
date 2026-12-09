@@ -127,13 +127,74 @@ h2 {
   margin-top: 10px;
 }
 
-/* Formulier - wordt in FEO Blok 4 verder uitgewerkt */
-form input,
-form select,
-form textarea {
+form {
+  max-width: 700px;
+}
+
+label {
   display: block;
+  font-weight: 900;
+}
+
+.veld {
   margin-bottom: 10px;
-  padding: 8px;
+}
+
+.optioneel {
+  font-weight: 100;
+  color: var(--kleur-tekst);
+}
+
+fieldset {
+  font-family: inherit;
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  border-color: #bbbbbb;
+}
+
+/* Formulier - wordt in FEO Blok 4 verder uitgewerkt */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 2px solid #bbbbbb;
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--kleur-donker);
+  outline-offset: 2px;
+}
+
+.keuze {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: normal;
+}
+
+.rij {
+  display: flex;
+  gap: var(--ruimte);
+}
+
+.rij .veld {
+  flex: 1;
 }
 
 /* Footer */
