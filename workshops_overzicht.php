@@ -1,5 +1,8 @@
 <?php
+require 'admin_check.php';
+
 require 'database.php';
+
 
 $result = mysqli_query($conn, "SELECT * FROM workshops ORDER BY datum");
 $workshops = mysqli_fetch_all($result, MYSQLI_ASSOC);

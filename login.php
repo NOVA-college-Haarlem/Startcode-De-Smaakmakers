@@ -37,7 +37,7 @@ require 'header.php';
     <?php if(!empty($fout)):?>
         <?php echo $fout ?>
     <?php endif ?>
-    
+
     <div class="veld">
         <label for="email">Email</label>
         <input type="email" name="email" id="email" autocomplete="email">

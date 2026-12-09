@@ -17,7 +17,13 @@
                 <a href="#contact">Contact</a>
                 <a href="workshops_create.php">Workshops toevoegen</a>
                 <a href="workshops_overzicht.php">Overzicht workshops</a>
-                <a href="registreren.php">Registreren</a>
+                <?php if (isset($_SESSION['gebruiker_id'])): ?>
+                    <a href="account.php">Mijn account</a>
+                    <a href="logout.php">Uitloggen</a>
+                <?php else: ?>
+                    <a href="login.php">Inloggen</a>
+                    <a href="registreren.php">Registreren</a>
+                <?php endif; ?>
             </nav>
     </div>
 </header>

@@ -1,6 +1,8 @@
 <?php
+require 'admin_check.php';
 
 require 'database.php';
+
 
 $categorieen = ['Italiaans', 'Aziatisch', 'Bakken', 'Vegetarisch'];
 
