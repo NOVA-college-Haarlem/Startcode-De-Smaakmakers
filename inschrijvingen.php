@@ -39,7 +39,7 @@ require 'header.php';
                 <td><?php echo $inschrijving['email']?></td>
                 <td><?php echo $inschrijving['aantal']?></td>
                 <td><?php echo $inschrijving['dieet']?></td>
-                <td><a href="workshop_inschrijvingen.php?id=<?php echo $inschrijving['id']; ?>">Inschrijvingen</a></td>
+               
             </tr>
         <?php endforeach;?>
     </tbody>

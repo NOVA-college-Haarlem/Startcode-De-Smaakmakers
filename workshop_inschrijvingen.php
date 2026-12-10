@@ -25,8 +25,38 @@ $result = mysqli_execute_query(
     [$id]
 );
 
-if(is_null($result)){
-    echo "Er zijn geen inschrijvingen voor deze workshop";
+
+$inschrijvingen = mysqli_fetch_all($result, MYSQLI_ASSOC);
+
+if(count($inschrijvingen) == 0){
+     echo "Er zijn geen inschrijvingen voor deze workshop";
     exit;
 }
+
+
+$paginatitel = 'Inschrijvingen per workshops';
+require 'header.php';
+?>
+
+
+<table>
+    <thead>
+        <tr>
+            <th>naam</th>
+            <th>email</th>
+            <th>aantal</th>
+            <th>dieet</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach($inschrijvingen as $inschrijving): ?>
+
+            <tr>
+                <td><?php echo $inschrijving['naam']?></td>
+                <td><?php echo $inschrijving['email']?></td>
+                <td><?php echo $inschrijving['aantal']?></td>
+                <td><?php echo $inschrijving['dieet']?></td>
+            </tr>
+        <?php endforeach;?>
+    </tbody>
 

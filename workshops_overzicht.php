@@ -32,6 +32,7 @@ require 'header.php';
                 <td><?php echo date('d-m-Y', strtotime($workshop['datum'])); ?></td>
                 <td>€ <?php echo number_format($workshop['prijs'], 2, ',', '.'); ?></td>
                 <td><?php echo $workshop['plekken']; ?></td>
+                 <td><a href="workshop_inschrijvingen.php?id=<?php echo $workshop['id']; ?>">Inschrijvingen</a></td>
             </tr>
         <?php endforeach; ?>
     </tbody>
