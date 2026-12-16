@@ -42,11 +42,12 @@ currentWorkshops.forEach(function (titel, index) {
 //schrijf de gekozen workshop naar het scherm in een Nederlandse zin.
 function kiesWorkshop(workshop) {
   document.querySelector("#workshop").value = workshop.id;
+  document.querySelector("#prijs").value = workshop.price;
   document.querySelector("#gekozen").textContent =
     `Je hebt gekozen: ${workshop.titel} op ${workshop.datum} (${formatPrijs(workshop.prijs)} p.p.).`;
 }
 
-//functie om een kaart te maken. Dynamisch en afhankelij van het object workshop
+//functie om een kaart te maken. Dynamisch en afhankelijk van het object workshop
 function maakCard(workshop) {
   let plekkenTekst = `Nog ${workshop.plekken} plekken`;
   if (workshop.plekken === 0) {
@@ -118,3 +119,11 @@ document.querySelectorAll(".filters button").forEach(function (knop) {
     }
   });
 });
+
+
+const aziatisch = workshops.filter(function (workshop) {
+    return workshop.categorie === "Aziatisch";
+});
+
+console.log(aziatisch.length);
+toonWorkshops(aziatisch);

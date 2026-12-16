@@ -52,7 +52,8 @@ require 'header.php';
                         </div>
                         <div class="veld">
                             <label for="telefoon">Telefoon <span class="optioneel">(optioneel)</span></label>
-                            <input type="tel" id="telefoon" name="telefoon" placeholder="bijv. 0612345678" pattern="0[0-9]{9}">
+                            <input type="tel" id="telefoon" name="telefoon" placeholder="bijv. 0612345678" pattern="0[0-9]{9}" aria-describedby="hint-telefoon">
+                            <p class="hint" id="hint-telefoon">10 cijfers, bijvoorbeeld 0612345678</p>
                         </div>
                     </div>
                 </fieldset>
@@ -87,7 +88,7 @@ require 'header.php';
                     </div>
                 </fieldset>
                 <input type="hidden" name="prijs" id="prijs" value="0">
-                <button type="submit">Verstuur</button>
+                <button type="submit" class="knop">Verstuur</button>
             </form>
         </section>
     </main>
