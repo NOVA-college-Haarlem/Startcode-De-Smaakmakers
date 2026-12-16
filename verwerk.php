@@ -1,4 +1,5 @@
 <?php
+session_start();
 // Verwerkt het inschrijfformulier.
 // Let op: deze pagina controleert NIETS. Alles wat binnenkomt wordt geloofd.
 // Dat los je op in JS Hoofdstuk 5 (server-side validatie).
@@ -47,6 +48,17 @@ if (count($fouten) === 0) {
     );
 
     mysqli_execute_query($conn, "UPDATE workshops SET plekken = plekken - ? WHERE id = ?", [$aantal, $workshopId]);
+
+    $_SESSION['bevestiging'] = [
+        'naam'     => $naam,
+        'workshop' => $gekozen['titel'],
+        'datum'    => $gekozen['datum'],
+        'aantal'   => $aantal,
+        'totaal'   => $gekozen['prijs'] * $aantal,
+    ];
+
+header('Location: bedankt.php');
+exit;
 }
 ?>
 <!DOCTYPE html>
